@@ -1,0 +1,18 @@
+node_modules
+.next
+/out
+/build
+.env*
+!.env.example
+npm-debug.log*
+
+# local database
+/data
+
+# build cache
+*.tsbuildinfo
+
+# personal files that live in this folder but aren't part of the project
+*.mp4
+*.crdownload
+/_backup_before_ui
