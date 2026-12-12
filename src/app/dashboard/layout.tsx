@@ -9,7 +9,7 @@ import { countPendingPayments } from "@/lib/db";
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const user = await getCurrentUser();
   if (!user) redirect("/auth/reset/");
-  const site = loadSiteForUser(user.id);
+  const site = await loadSiteForUser(user.id);
   const admin = isAdminEmail(user.email);
 
   return (
@@ -18,7 +18,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       <DashboardSidebar
         user={{ name: user.name, email: user.email }}
         siteUrl={site ? `/business/${site.slug}/` : null}
-        adminPending={admin ? countPendingPayments() : null}
+        adminPending={admin ? await countPendingPayments() : null}
       />
       <div className="relative lg:pr-72">
         <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 sm:py-10">{children}</main>

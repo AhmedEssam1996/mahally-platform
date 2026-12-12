@@ -23,7 +23,7 @@ export async function submitPayment(_prev: PaymentFormState, fd: FormData): Prom
 
   const note = (typeof fd.get("note") === "string" ? (fd.get("note") as string) : "").trim().slice(0, 200);
 
-  if (countPendingForUser(user.id) >= 3) {
+  if ((await countPendingForUser(user.id)) >= 3) {
     return { message: "عندك 3 إيصالات لسه قيد المراجعة. استنى لما نراجعهم." };
   }
 
@@ -32,7 +32,7 @@ export async function submitPayment(_prev: PaymentFormState, fd: FormData): Prom
   const saved = await saveReceipt(file);
   if (!saved.ok) return { errors: { receipt: saved.error } };
 
-  createPayment({ userId: user.id, planId: plan.id, amount: plan.price, fileName: saved.fileName, mime: saved.mime, note });
+  await createPayment({ userId: user.id, planId: plan.id, amount: plan.price, fileName: saved.fileName, mime: saved.mime, note });
   revalidatePath("/dashboard", "layout");
   return { ok: true, message: "استلمنا إثبات الدفع ✓ هنراجعه ونأكدلك في أقرب وقت." };
 }
@@ -42,8 +42,8 @@ async function review(fd: FormData, decision: "approved" | "rejected"): Promise<
   if (!user || !isAdminEmail(user.email)) return;
   const id = Number(fd.get("id"));
   const adminNote = (typeof fd.get("adminNote") === "string" ? (fd.get("adminNote") as string) : "").trim().slice(0, 200);
-  if (!Number.isInteger(id) || !getPayment(id)) return;
-  reviewPaymentRecord(id, decision, adminNote);
+  if (!Number.isInteger(id) || !(await getPayment(id))) return;
+  await reviewPaymentRecord(id, decision, adminNote);
   revalidatePath("/dashboard", "layout");
 }
 

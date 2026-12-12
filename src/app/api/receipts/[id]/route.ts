@@ -12,7 +12,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   if (!user) return new NextResponse("Unauthorized", { status: 401 });
 
   const { id } = await params;
-  const payment = getPayment(Number(id));
+  const payment = Number.isInteger(Number(id)) ? await getPayment(Number(id)) : undefined;
   if (!payment || (payment.userId !== user.id && !isAdminEmail(user.email))) {
     return new NextResponse("Not found", { status: 404 });
   }

@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "الباقة", robots: { index: fals
 export default async function PlanPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login/?next=/dashboard/plan/");
-  const payments = listPaymentsForUser(user.id);
+  const payments = await listPaymentsForUser(user.id);
   // newest payment per plan (list is newest first)
   const latest: Record<string, { status: "pending" | "approved" | "rejected"; adminNote: string }> = {};
   for (const p of payments) if (!latest[p.planId]) latest[p.planId] = { status: p.status, adminNote: p.adminNote };

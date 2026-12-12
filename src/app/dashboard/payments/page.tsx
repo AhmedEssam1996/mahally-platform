@@ -26,7 +26,7 @@ export default async function PaymentsAdminPage({ searchParams }: { searchParams
 
   const { status = "pending" } = await searchParams;
   const filter = FILTERS.find((f) => f.id === status)?.id ?? "pending";
-  const payments = listAllPayments(filter === "all" ? undefined : filter);
+  const payments = await listAllPayments(filter === "all" ? undefined : filter);
 
   return (
     <div>

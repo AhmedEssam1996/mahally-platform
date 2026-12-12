@@ -31,9 +31,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const { welcome } = await searchParams;
   if (isAdminEmail(user.email)) return <AdminOverview name={user.name} adminEmail={user.email} />;
 
-  const site = loadSiteForUser(user.id);
+  const site = await loadSiteForUser(user.id);
   const plan = pricingPlans.find((p) => p.id === user.planId);
-  const payments = listPaymentsForUser(user.id);
+  const payments = await listPaymentsForUser(user.id);
   const paid = payments.some((p) => p.status === "approved" && p.planId === user.planId);
   const lastPayment = payments.find((p) => p.planId === user.planId);
   const paymentText = paid

@@ -56,16 +56,15 @@ npm run build
 - اضبط `NEXT_PUBLIC_PLATFORM_WHATSAPP` في بيئة النشر إلى رقم واتساب حقيقي بصيغة دولية، من دون `+` أو مسافات. لا تضع سراً أو رقم شخص آخر.
 - اضبط `NEXT_PUBLIC_SITE_URL` على عنوان النشر النهائي لاستخدامه في metadata و`robots.txt` و`sitemap.xml`.
 
-## النشر
+## النشر (Vercel + Turso + Vercel Blob)
 
-بعد إضافة تسجيل الدخول، المشروع محتاج سيرفر Node.js (لم يعد تصديراً ثابتاً، ومجلد `out` القديم لم يعد مستخدماً). شغّله بـ:
-
-```bash
-npm run build
-npm run start
-```
-
-انشره على خادم أو خدمة تدعم Node.js مع قرص دائم لملف قاعدة البيانات (مثل VPS أو Railway أو Render مع Disk). خدمات الـ serverless مثل Vercel لا تحفظ ملف SQLite، فاستخدم معها قاعدة بيانات خارجية.
+- **قاعدة البيانات:** libSQL. أونلاين Turso عن طريق `TURSO_DATABASE_URL` و`TURSO_AUTH_TOKEN`، ومحلياً ملف SQLite في `data/mahally.db`.
+- **الصور والإيصالات:** أونلاين Vercel Blob عن طريق `BLOB_READ_WRITE_TOKEN`، ومحلياً `data/uploads`. الملفات بتترفع خاصة (private) وبتتعرض من خلال مسارات الموقع، فالإيصالات بتفضل محمية.
+- **متغيرات لازم تتضاف في Vercel:** `SESSION_SECRET` (سر عشوائي طويل)، `ADMIN_EMAILS`، `NEXT_PUBLIC_PLATFORM_WHATSAPP`، `NEXT_PUBLIC_SITE_URL`.
+- Turso وBlob يتربطوا من تبويب **Storage** في مشروع Vercel، ومتغيراتهم بتتضاف تلقائياً.
+- لو مخزن Blob اتعمل "public" اضبط `BLOB_ACCESS=public`.
+- حدود الرفع على Vercel 4.5 ميجا للطلب؛ الصور بتتصغر في المتصفح قبل الرفع والحد الأقصى 4 ميجا.
+- ملحوظة: حد محاولات الدخول الخاطئة بيتخزن في ذاكرة كل نسخة سيرفر، فعلى Vercel بيبقى أخف من السيرفر الواحد.
 
 ## (قديم) النشر الثابت على Cloudflare Pages
 

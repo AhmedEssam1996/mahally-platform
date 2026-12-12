@@ -32,5 +32,5 @@ export const getCurrentUser = cache(async (): Promise<PublicUser | null> => {
   const store = await cookies();
   const session = await verifySession(store.get(SESSION_COOKIE)?.value);
   if (!session) return null;
-  return findUserById(session.userId) ?? null;
+  return (await findUserById(session.userId)) ?? null;
 });

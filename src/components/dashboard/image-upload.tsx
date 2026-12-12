@@ -19,7 +19,7 @@ function useUploader(onUploaded: (url: string) => void, keepPng = false) {
     setBusy(true);
     try {
       const small = await compressImage(file, { keepPng });
-      if (small.size > 5 * 1024 * 1024) {
+      if (small.size > 4 * 1024 * 1024) {
         setError("الصورة كبيرة جداً، جرّب صورة تانية.");
         return;
       }

@@ -12,7 +12,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ fil
     headers: {
       "Content-Type": TYPES[file.split(".").pop() ?? ""] ?? "application/octet-stream",
       // names are random and never reused, so the file can be cached forever
-      "Cache-Control": "public, max-age=31536000, immutable",
+      "Cache-Control": "public, max-age=31536000, s-maxage=31536000, immutable",
       "X-Content-Type-Options": "nosniff",
     },
   });

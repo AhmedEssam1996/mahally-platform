@@ -16,7 +16,7 @@ async function resolve(slug: string) {
   const demo = getBusinessBySlug(slug);
   if (demo) return { business: demo, isDemo: true, preview: false };
 
-  const site = loadSiteBySlug(slug.toLowerCase());
+  const site = await loadSiteBySlug(slug.toLowerCase());
   if (!site) return null;
   if (!site.published) {
     const user = await getCurrentUser();

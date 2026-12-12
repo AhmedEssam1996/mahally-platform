@@ -6,7 +6,7 @@ import { AlertCircle, CheckCircle2, ImageUp, LoaderCircle, Receipt, Upload, X } 
 import { submitPayment, type PaymentFormState } from "@/app/actions/payments";
 import { compressImage } from "@/lib/compress-image";
 
-const MAX = 5 * 1024 * 1024;
+const MAX = 4 * 1024 * 1024;
 
 function SubmitButton({ disabled }: { disabled: boolean }) {
   const { pending } = useFormStatus();

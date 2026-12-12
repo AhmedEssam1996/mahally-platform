@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "موقعي", robots: { index: false 
 export default async function SiteEditorPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login/?next=/dashboard/site/");
-  const site = loadSiteForUser(user.id);
+  const site = await loadSiteForUser(user.id);
 
   return (
     <SiteEditor

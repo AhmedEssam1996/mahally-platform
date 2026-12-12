@@ -48,14 +48,14 @@ export async function signup(_prev: AuthFormState, formData: FormData): Promise<
   const values = { name, email, businessName };
   if (Object.keys(errors).length) return { errors, values };
 
-  if (findUserByEmail(email)) {
+  if (await findUserByEmail(email)) {
     return { errors: { email: "فيه حساب مسجل بالبريد ده. جرّب تسجيل الدخول." }, values };
   }
 
   const passwordHash = await bcrypt.hash(password, 12);
   let userId: number;
   try {
-    userId = createUser({ name, email, businessName, passwordHash });
+    userId = await createUser({ name, email, businessName, passwordHash });
   } catch {
     return { message: "حصلت مشكلة أثناء إنشاء الحساب. حاول تاني.", values };
   }
@@ -63,7 +63,7 @@ export async function signup(_prev: AuthFormState, formData: FormData): Promise<
   await createSession(userId);
   const plan = pricingPlans.find((p) => p.id === field(formData, "plan"));
   if (plan) {
-    updateUserPlan(userId, plan.id);
+    await updateUserPlan(userId, plan.id);
     redirect("/dashboard/plan/?welcome=1#payment");
   }
   redirect("/dashboard/?welcome=1");
@@ -85,7 +85,7 @@ export async function login(_prev: AuthFormState, formData: FormData): Promise<A
     return { message: "محاولات كتير غلط. استنى ربع ساعة وجرّب تاني.", values };
   }
 
-  const user = findUserByEmail(email);
+  const user = await findUserByEmail(email);
   const valid = await bcrypt.compare(password.slice(0, 72), user?.passwordHash ?? (await getDummyHash()));
   if (!user || !valid) {
     recordFailure(limitKey);

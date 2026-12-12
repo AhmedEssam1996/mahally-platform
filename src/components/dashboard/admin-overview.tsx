@@ -5,9 +5,9 @@ import { STATUS, formatDateTime } from "@/components/dashboard/payment-history";
 import { adminStats, listCustomers } from "@/lib/db";
 import { formatEGP } from "@/lib/format";
 
-export function AdminOverview({ name, adminEmail }: { name: string; adminEmail: string }) {
-  const stats = adminStats();
-  const customers = listCustomers().filter((c) => c.email.toLowerCase() !== adminEmail.toLowerCase());
+export async function AdminOverview({ name, adminEmail }: { name: string; adminEmail: string }) {
+  const [stats, allCustomers] = await Promise.all([adminStats(), listCustomers()]);
+  const customers = allCustomers.filter((c) => c.email.toLowerCase() !== adminEmail.toLowerCase());
   const cards = [
     { label: "العملاء", value: String(customers.length), icon: Users, tone: "bg-sky-50 text-sky-700" },
     { label: "مواقع منشورة", value: String(stats.published), icon: Globe, tone: "bg-emerald-50 text-emerald-700" },

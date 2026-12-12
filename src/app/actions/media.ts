@@ -11,13 +11,13 @@ export type UploadImageResult = { ok: true; url: string } | { ok: false; error: 
 export async function uploadSiteImage(fd: FormData): Promise<UploadImageResult> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: "انتهت جلستك. سجّل دخولك تاني." };
-  if (countMediaForUser(user.id) >= MAX_IMAGES_PER_USER) {
+  if ((await countMediaForUser(user.id)) >= MAX_IMAGES_PER_USER) {
     return { ok: false, error: "وصلت للحد الأقصى للصور. كلمنا لو محتاج أكتر." };
   }
   const file = fd.get("image");
   if (!(file instanceof File)) return { ok: false, error: "اختار صورة." };
   const saved = await saveImage(file, "media");
   if (!saved.ok) return saved;
-  addMedia(user.id, saved.fileName);
+  await addMedia(user.id, saved.fileName);
   return { ok: true, url: `/api/media/${saved.fileName}` };
 }

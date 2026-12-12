@@ -19,5 +19,5 @@ function parse(row: { userId: number; slug: string; data: string; published: num
   }
 }
 
-export const loadSiteForUser = (userId: number) => parse(getSiteByUser(userId));
-export const loadSiteBySlug = (slug: string) => parse(getSiteBySlug(slug));
+export const loadSiteForUser = async (userId: number) => parse(await getSiteByUser(userId));
+export const loadSiteBySlug = async (slug: string) => parse(await getSiteBySlug(slug));
